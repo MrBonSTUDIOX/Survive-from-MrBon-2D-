@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/character.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/mrbon_idle.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/mrbon_walk_1.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/mrbon_walk_2.png" id="4"]
+[ext_resource type="AudioStream" path="res://audio/footsteps.ogg" id="5"]
+
+[node name="MrBon" type="Node2D"]
+script = ExtResource("1")
+display_name = "MrBon"
+body_box = Rect2(-80, -161, 160, 250)
+idle_texture = ExtResource("2")
+walk_1_texture = ExtResource("3")
+walk_2_texture = ExtResource("4")
+footsteps = ExtResource("5")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -22)
+scale = Vector2(0.66, 0.66)
+
+[node name="Footsteps" type="AudioStreamPlayer" parent="."]
+
+[node name="Camera" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+process_callback = 0
