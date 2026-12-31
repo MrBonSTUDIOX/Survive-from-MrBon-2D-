@@ -1,6 +1,6 @@
-# Survive from MrBon 2D — День 1 (MrBon StudioX)
+# Survive from MrBon 2D — День 2 (MrBon StudioX)
 
-Godot 4.4.1 + GDScript. MrBon ходит по большой пустой карте 40000×40000.
+Godot 4.4.1 + GDScript. Заставка MrBon StudioX, персонаж игрока и MrBon, карта 5×5 (клетка 512).
 
 ## Загрузка на GitHub с телефона
 1. Создайте на github.com новый репозиторий и отметьте "Add a README file".
@@ -12,7 +12,9 @@ unzip -o SurviveFromMrBon2D.zip
 cp -r SurviveFromMrBon2D/. .
 rm -rf SurviveFromMrBon2D SurviveFromMrBon2D.zip
 git add -A
-git commit -m "Day 1"
+rm -f scripts/player.gd
+git add -A
+git commit -m "Day 2"
 git push
 ```
 
@@ -25,20 +27,14 @@ git push
 Ручной запуск: Actions → Build → Run workflow.
 
 ## Управление
-- ПК: WASD или стрелки
-- Телефон/планшет: круглый джойстик слева внизу
-- Геймпад: левый стик
+- Телефон: джойстик слева, **RUN** (удерживать) справа внизу, **HERO** справа вверху
+- ПК: WASD/стрелки, Shift — бег. Геймпад: левый стик, A — бег
 
-## Настройки (scripts/player.gd)
-| Параметр | Что делает |
-|---|---|
-| `speed` | скорость |
-| `gamepad_deadzone` | мёртвая зона стика |
-| `footsteps_volume_db` | громкость шагов |
-| `frame_time` | смена кадра ходьбы (0.5 с) |
-| `flip_when_moving_left` | зеркалить при ходьбе влево (выключено) |
+## Настройки
+В `scenes/player.tscn` и `scenes/mrbon.tscn` (или scripts/character.gd): `walk_speed`, `run_speed`,
+`walk_frame_time` (0.5), `run_frame_time` (0.3), `footsteps_volume_db`, `gamepad_deadzone`.
 
-Слабая сетка на полу нужна, чтобы было видно движение. Отключить: `show_grid = false` в scripts/main.gd.
+Управляется только выбранный персонаж, второй стоит. Для будущего поведения монстра есть `ai_input` и `ai_running`.
 
 ## ПК
 - **Windows:** workflow сам собирает артефакт `SurviveFromMrBon2D-windows`.
@@ -53,15 +49,14 @@ VR-поддержки сейчас нет. План: включить OpenXR в 
 у MrBon. Потребуется отдельный preset с OpenXR-плагином и проверка на шлеме.
 
 ## Файлы
-- `scenes/` — main, player
-- `scripts/` — main, player, virtual_joystick
-- `assets/sprites/` — прозрачные PNG 512×512 для игры
-- `source/transparent_2048/` — прозрачные PNG в полном размере
-- `source/original/` — ваш оригинальный файл со звуком (MP4)
-- `audio/footsteps.ogg` — звук из MP4 в формате для Godot
+- `scenes/` — intro, main, player, mrbon
+- `scripts/` — intro, main, character (бывший player.gd), virtual_joystick, action_button, character_picker
+- `assets/sprites/` — MrBon; `assets/player/` — игрок; `assets/ui/` — логотип и иконка
+- `audio/footsteps.ogg` — шаги MrBon; `audio/player_footsteps.ogg` — шаги игрока
+- `source/` — оригиналы и PNG в полном размере
 
 ## Тестирование
-**Проверено:** фон PNG прозрачный (проверено на зелёном фоне), звук извлечён из MP4, файл workflow читается как YAML.
+**Проверено:** прозрачность картинок (на цветном фоне), извлечение звука, наличие всех файлов по ссылкам res://.
 
-**НЕ проверено (Godot не запускался):** открытие проекта, загрузка спрайтов в игре, анимация, движение,
-звук шагов, камера, джойстик, геймпад, сборка APK и Windows в GitHub Actions.
+**НЕ проверено (Godot не запускался):** заставка, анимации 0.5/0.3 с, звуки шагов, поворот, управление двумя пальцами,
+бег, выбор персонажа, карта 5×5 на экране, камера, сборка APK и Windows.

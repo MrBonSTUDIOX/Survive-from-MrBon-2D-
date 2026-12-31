@@ -3,9 +3,11 @@ config_version=5
 [application]
 
 config/name="Survive from MrBon 2D"
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/intro.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
-config/icon="res://assets/sprites/mrbon_idle.png"
+config/icon="res://assets/ui/icon.png"
+boot_splash/bg_color=Color(0.05, 0.06, 0.1, 1)
+boot_splash/show_image=false
 
 [display]
 
