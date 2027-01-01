@@ -36,6 +36,10 @@ git push
 **Не реализовано:** VR-режим Meta Quest, VR-контроллеры, переключение режимов по устройству.
 **Не проверено:** Godot не запускался, всё новое требует проверки на телефоне.
 
+## День 3
+Лобби PLAY / SANDBOX. Музыка матча: положите `audio/match_music.mp3` (без неё конца по времени нет).
+Звуки кадров: см. `audio/frames/README.txt`. OP Menu только в Sandbox. Godot локально не запускался.
+
 ## Настройки
 В `scenes/player.tscn` и `scenes/mrbon.tscn` (или scripts/character.gd): `walk_speed`, `run_speed`,
 `walk_frame_time` (0.5), `run_frame_time` (0.3), `footsteps_volume_db`, `gamepad_deadzone`.

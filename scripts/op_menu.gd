@@ -40,12 +40,16 @@ func _ready() -> void:
 	_button(life, "Respawn NPC", func(): main.revive(main.npc))
 	_button(life, "Respawn MrBon", func(): main.revive(main.mrbon))
 
+	_button(life, "Respawn Fearful NPC", func(): main.revive(main.fearful))
+	_toggle(life, "NPC AI (movement)", true, func(v): main.npc_ai = v)
+
 	var view := _tab(tabs, "View")
 	_toggle(view, "Show hitboxes", false, func(v): main.show_hitboxes = v)
 	_toggle(view, "Show ESP", false, func(v): main.show_esp = v)
 	_button(view, "Clear blood", func():
 		for decal in main.decals.get_children():
 			decal.queue_free())
+	_button(root, "Back to lobby", main.to_lobby)
 	_button(root, "Close", func(): visible = false)
 
 

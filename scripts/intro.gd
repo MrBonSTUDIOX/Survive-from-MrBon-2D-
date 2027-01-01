@@ -2,7 +2,7 @@ extends Control
 
 ## Company presentation, about 2.8 seconds. Tap or press a key to skip.
 const LOGO := preload("res://assets/ui/studio_logo.png")
-const GAME := "res://scenes/main.tscn"
+const GAME := "res://scenes/lobby.tscn"
 
 var _done := false
 

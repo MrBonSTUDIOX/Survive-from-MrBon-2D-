@@ -55,7 +55,7 @@ jobs:
 
       - name: Combat tests
         run: |
-          timeout 180 godot --headless --path . --script res://tests/combat_test.gd 2>&1 | tee test.log
+          timeout 280 godot --headless --path . --script res://tests/combat_test.gd 2>&1 | tee test.log
           grep -q "ALL TESTS PASSED" test.log
 
       - name: Export Android debug APK

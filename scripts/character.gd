@@ -22,6 +22,14 @@ var speed_scale := 1.0
 var health := 100.0
 var max_health := 100.0
 var dead := false
+var walls: Array = []
+## Name of frame sounds: audio/frames/<sound_id>_1 and _2 (.ogg or .mp3)
+var sound_id := ""
+var protection := 0.0
+var since_damage := 0.0
+var regen_timer := 0.0
+var _frame_sounds: Array = [null, null]
+var _frame_player: AudioStreamPlayer
 var map_rect := Rect2(-1280, -1280, 2560, 2560)
 ## True for the character the user is playing now.
 var controlled := false
@@ -49,6 +57,30 @@ func _ready() -> void:
 	steps.stream = footsteps
 	steps.volume_db = footsteps_volume_db
 	sprite.texture = idle_texture
+	if sound_id == "":
+		sound_id = String(display_name).to_lower()
+	_frame_player = AudioStreamPlayer.new()
+	add_child(_frame_player)
+	for i in 2:
+		for ext in ["ogg", "mp3"]:
+			var path := "res://audio/frames/%s_%d.%s" % [sound_id, i + 1, ext]
+			if ResourceLoader.exists(path):
+				_frame_sounds[i] = load(path)
+
+
+## Quieter with distance from the screen centre, silent far away.
+func _volume() -> float:
+	var camera_2d := get_viewport().get_camera_2d()
+	var far := 0.0 if camera_2d == null else position.distance_to(camera_2d.get_screen_center_position())
+	return -80.0 if far > 900.0 else footsteps_volume_db - far / 45.0
+
+
+func _frame_sound(index: int) -> void:
+	steps.volume_db = _volume()
+	if _frame_sounds[index] and steps.volume_db > -60.0:
+		_frame_player.stream = _frame_sounds[index]
+		_frame_player.volume_db = steps.volume_db
+		_frame_player.play()
 
 
 func _physics_process(delta: float) -> void:
@@ -56,7 +88,7 @@ func _physics_process(delta: float) -> void:
 	var running := _wants_run() if controlled else ai_running
 	var before := position
 	var speed := (run_speed if running else walk_speed) * speed_scale
-	position = confine(position + direction * speed * delta)
+	move(direction * speed * delta)
 	var moving := position.distance_squared_to(before) > 0.0001
 	# The art faces right. Vertical movement and standing keep the last facing.
 	if direction.x > 0.1:
@@ -71,8 +103,25 @@ func confine(point: Vector2) -> Vector2:
 	return point.clamp(map_rect.position - body_box.position, map_rect.end - body_box.end)
 
 
+func blocked(point: Vector2) -> bool:
+	var box := Rect2(point + body_box.position, body_box.size)
+	for wall in walls:
+		if box.intersects(wall):
+			return true
+	return false
+
+
+## Moves per axis, so characters slide along walls.
+func move(offset: Vector2) -> void:
+	for part in [Vector2(offset.x, 0), Vector2(0, offset.y)]:
+		var next := confine(position + part)
+		if not blocked(next):
+			position = next
+
+
 func knockback(offset: Vector2) -> void:
-	position = confine(position + offset)
+	for i in 6:
+		move(offset / 6.0)
 
 
 func facing() -> float:
@@ -155,6 +204,7 @@ func _update_animation(moving: bool, running: bool, delta: float) -> void:
 		if moving:
 			sprite.texture = walk_1_texture
 			steps.play()
+			_frame_sound(0)
 		else:
 			sprite.texture = idle_texture
 			steps.stop()
@@ -170,3 +220,4 @@ func _update_animation(moving: bool, running: bool, delta: float) -> void:
 		_timer -= interval
 		_frame = 1 - _frame
 		sprite.texture = walk_2_texture if _frame == 1 else walk_1_texture
+		_frame_sound(_frame)
